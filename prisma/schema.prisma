@@ -1,0 +1,58 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String     @id @default(cuid())
+  email     String     @unique
+  username  String
+  password  String
+  createdAt DateTime   @default(now())
+  profile   Profile?
+  tasks     UserTask[]
+  documents Document[]
+}
+
+model Profile {
+  id          String    @id @default(cuid())
+  userId      String    @unique
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  nationality String
+  journey     String // ar_renewal | work | study | family_reunification
+  status      String // current situation, e.g. "in_portugal", "abroad"
+  city        String?
+  keyDate     DateTime? // journey anchor date (e.g. AR expiry date) used to compute deadlines
+  language    String    @default("pt")
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model UserTask {
+  id          String    @id @default(cuid())
+  userId      String
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  stepId      String // references a step in the journey rules JSON
+  journey     String
+  completed   Boolean   @default(false)
+  completedAt DateTime?
+
+  @@unique([userId, stepId])
+}
+
+model Document {
+  id         String    @id @default(cuid())
+  userId     String
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name       String
+  category   String // passport | ar_card | nif | niss | receipt | other
+  fileName   String? // stored file name on disk (null = metadata-only entry)
+  mimeType   String?
+  size       Int?
+  expiresAt  DateTime?
+  uploadedAt DateTime  @default(now())
+}

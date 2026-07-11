@@ -1,36 +1,50 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Migrassist
 
-## Getting Started
+A personal migration companion for immigrants in Portugal. It turns fragmented AIMA/CNAIM bureaucracy into a personalized, multilingual, step-by-step roadmap with document tracking and local resources.
 
-First, run the development server:
+## Features (MVP)
+
+- **Auth** — email/password accounts with hashed passwords (bcrypt) and JWT session cookies (jose). Protected routes via middleware.
+- **Personalized roadmap** — an onboarding wizard (nationality, journey, location, key date) feeds a JSON rules engine (`src/lib/roadmaps/journeys.ts`) that generates a checklist with per-step deadlines. Journeys covered: AR renewal, work permit, study permit, family reunification. Steps can be conditional (e.g. consulate steps only shown if still abroad).
+- **Progress tracking** — mark steps done/undone; progress bar; deadline countdown badges (overdue / due soon).
+- **Document manager** — store passport, AR card, NIF, NISS, AIMA receipts with optional file upload (PDF/images, 10 MB max, stored in `uploads/`), expiry dates, and expiring-soon warnings surfaced on the dashboard (60-day window).
+- **Local resources** — curated directory of CNAIM offices, legal aid, Portuguese classes, health, housing and employment services, filterable by category and city.
+- **i18n** — Portuguese (default) and English, switchable in the header; all roadmap/resource content is bilingual. Adding a locale = add a dictionary + translate journey/resource strings.
+
+## Stack
+
+Next.js 15 (App Router, server actions) · React 19 · Tailwind CSS 4 · Prisma 6 + SQLite · bcryptjs · jose
+
+SQLite keeps local development credential-free; swap `datasource` in `prisma/schema.prisma` to PostgreSQL for production.
+
+## Getting started
 
 ```bash
+npm install
+npx prisma migrate dev   # creates prisma/dev.db
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+`.env` needs:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+DATABASE_URL="file:./dev.db"
+SESSION_SECRET="<long random string>"
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Structure
 
-## Learn More
+- `src/lib/roadmaps/journeys.ts` — journey definitions + roadmap generator (the rules engine)
+- `src/lib/resources/data.ts` — resources dataset
+- `src/lib/i18n/` — locale config + dictionaries
+- `src/lib/actions/` — server actions (auth, profile, documents, locale)
+- `src/app/` — pages: landing, auth, onboarding, dashboard, documents, resources
+- `src/middleware.ts` — route protection
 
-To learn more about Next.js, take a look at the following resources:
+## Roadmap (post-MVP)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Email/SMS expiry & deadline reminders (SendGrid/Twilio + cron)
+- Calendar integration (ICS export of deadlines, AIMA appointment parsing)
+- More locales (ES, FR, AR) and journeys (asylum, CPLP, nationality)
+- Encrypted document storage at rest; GDPR export/delete
+- Anonymous wait-time analytics for advocacy
