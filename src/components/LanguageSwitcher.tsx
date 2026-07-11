@@ -12,17 +12,21 @@ export default function LanguageSwitcher() {
   const [isPending, startTransition] = useTransition();
 
   return (
-    <div className="flex items-center gap-1 text-sm" role="group" aria-label="Language">
+    <div
+      className="flex items-center gap-0.5 rounded-full bg-slate-100 p-0.5 text-xs font-semibold"
+      role="group"
+      aria-label="Language"
+    >
       {locales.map((l) => (
         <button
           key={l}
           type="button"
           disabled={isPending || l === locale}
           onClick={() => startTransition(() => setLocale(l))}
-          className={`px-2 py-1 rounded ${
+          className={`px-2.5 py-1 rounded-full transition-colors ${
             l === locale
-              ? "bg-blue-600 text-white"
-              : "text-gray-600 hover:bg-gray-100"
+              ? "bg-white text-slate-900 shadow-sm"
+              : "text-slate-500 hover:text-slate-800"
           }`}
         >
           {labels[l]}

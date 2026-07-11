@@ -14,8 +14,8 @@ export default async function OnboardingPage() {
   return (
     <div>
       <div className="text-center mb-8">
-        <h1 className="text-3xl font-bold">{dict.onboarding.title}</h1>
-        <p className="mt-2 text-gray-600">{dict.onboarding.subtitle}</p>
+        <h1 className="text-3xl font-bold tracking-tight">{dict.onboarding.title}</h1>
+        <p className="mt-2 text-slate-600">{dict.onboarding.subtitle}</p>
       </div>
       <OnboardingForm
         initial={

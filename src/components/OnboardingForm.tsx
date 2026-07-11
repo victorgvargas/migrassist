@@ -19,6 +19,9 @@ type Props = {
 
 const initialState: ProfileState = {};
 
+const inputClass =
+  "w-full rounded-xl border border-slate-300 bg-white py-2.5 px-3.5 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent";
+
 export default function OnboardingForm({ initial }: Props) {
   const { dict } = useI18n();
   const [state, formAction, isPending] = useActionState(saveProfile, initialState);
@@ -27,10 +30,10 @@ export default function OnboardingForm({ initial }: Props) {
   return (
     <form
       action={formAction}
-      className="bg-white border border-gray-200 rounded-xl p-6 max-w-xl mx-auto space-y-6"
+      className="bg-white border border-slate-200/70 rounded-2xl p-7 max-w-xl mx-auto space-y-6 shadow-sm"
     >
       <div>
-        <label htmlFor="nationality" className="block text-sm font-bold text-gray-700 mb-2">
+        <label htmlFor="nationality" className="block text-sm font-medium text-slate-700 mb-1.5">
           {dict.onboarding.nationality}
         </label>
         <input
@@ -40,20 +43,22 @@ export default function OnboardingForm({ initial }: Props) {
           required
           defaultValue={initial?.nationality}
           placeholder={dict.onboarding.nationalityPlaceholder}
-          className="border rounded w-full py-2 px-3 text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          className={inputClass}
         />
       </div>
 
       <fieldset>
-        <legend className="block text-sm font-bold text-gray-700 mb-2">
+        <legend className="block text-sm font-medium text-slate-700 mb-2">
           {dict.onboarding.journey}
         </legend>
         <div className="space-y-2">
           {JOURNEYS.map((j) => (
             <label
               key={j}
-              className={`flex items-center gap-3 border rounded-lg px-4 py-3 cursor-pointer ${
-                journey === j ? "border-blue-600 bg-blue-50" : "border-gray-200"
+              className={`flex items-center gap-3 border rounded-xl px-4 py-3 cursor-pointer transition-colors ${
+                journey === j
+                  ? "border-indigo-500 bg-indigo-50/60 ring-1 ring-indigo-500"
+                  : "border-slate-200 hover:border-slate-300"
               }`}
             >
               <input
@@ -62,22 +67,25 @@ export default function OnboardingForm({ initial }: Props) {
                 value={j}
                 checked={journey === j}
                 onChange={() => setJourney(j)}
+                className="accent-indigo-600"
               />
-              <span className="text-sm">{dict.onboarding.journeys[j]}</span>
+              <span className="text-sm font-medium text-slate-800">
+                {dict.onboarding.journeys[j]}
+              </span>
             </label>
           ))}
         </div>
       </fieldset>
 
       <fieldset>
-        <legend className="block text-sm font-bold text-gray-700 mb-2">
+        <legend className="block text-sm font-medium text-slate-700 mb-2">
           {dict.onboarding.status}
         </legend>
         <div className="flex gap-3">
           {STATUSES.map((s) => (
             <label
               key={s}
-              className="flex items-center gap-2 border border-gray-200 rounded-lg px-4 py-2 cursor-pointer has-[:checked]:border-blue-600 has-[:checked]:bg-blue-50"
+              className="flex items-center gap-2 border border-slate-200 rounded-xl px-4 py-2.5 cursor-pointer transition-colors hover:border-slate-300 has-[:checked]:border-indigo-500 has-[:checked]:bg-indigo-50/60 has-[:checked]:ring-1 has-[:checked]:ring-indigo-500"
             >
               <input
                 type="radio"
@@ -87,17 +95,20 @@ export default function OnboardingForm({ initial }: Props) {
                 defaultChecked={
                   initial ? initial.status === s : s === "in_portugal"
                 }
+                className="accent-indigo-600"
               />
-              <span className="text-sm">{dict.onboarding.statuses[s]}</span>
+              <span className="text-sm font-medium text-slate-800">
+                {dict.onboarding.statuses[s]}
+              </span>
             </label>
           ))}
         </div>
       </fieldset>
 
       <div>
-        <label htmlFor="city" className="block text-sm font-bold text-gray-700 mb-2">
+        <label htmlFor="city" className="block text-sm font-medium text-slate-700 mb-1.5">
           {dict.onboarding.city}{" "}
-          <span className="font-normal text-gray-400">({dict.common.optional})</span>
+          <span className="font-normal text-slate-400">({dict.common.optional})</span>
         </label>
         <input
           id="city"
@@ -105,23 +116,23 @@ export default function OnboardingForm({ initial }: Props) {
           type="text"
           defaultValue={initial?.city ?? ""}
           placeholder={dict.onboarding.cityPlaceholder}
-          className="border rounded w-full py-2 px-3 text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          className={inputClass}
         />
       </div>
 
       <div>
-        <label htmlFor="keyDate" className="block text-sm font-bold text-gray-700 mb-2">
+        <label htmlFor="keyDate" className="block text-sm font-medium text-slate-700 mb-1.5">
           {dict.onboarding.keyDate}{" "}
-          <span className="font-normal text-gray-400">({dict.common.optional})</span>
+          <span className="font-normal text-slate-400">({dict.common.optional})</span>
         </label>
         <input
           id="keyDate"
           name="keyDate"
           type="date"
           defaultValue={initial?.keyDate ?? ""}
-          className="border rounded w-full py-2 px-3 text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          className={inputClass}
         />
-        <p className="text-xs text-gray-500 mt-1">
+        <p className="text-xs text-slate-500 mt-1.5">
           {dict.onboarding.keyDateHints[journey]}
         </p>
       </div>
@@ -135,7 +146,7 @@ export default function OnboardingForm({ initial }: Props) {
       <button
         type="submit"
         disabled={isPending}
-        className="w-full bg-blue-600 hover:bg-blue-700 disabled:opacity-60 text-white font-bold py-3 px-4 rounded-lg"
+        className="w-full bg-indigo-600 hover:bg-indigo-500 disabled:opacity-60 text-white font-semibold py-3 px-4 rounded-xl shadow-sm transition-colors"
       >
         {isPending ? dict.common.loading : dict.onboarding.submit}
       </button>

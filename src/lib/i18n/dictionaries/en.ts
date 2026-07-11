@@ -102,8 +102,9 @@ const en = {
   },
   documents: {
     title: "My documents",
-    subtitle:
-      "Store your key documents and get warned before they expire. Files stay on this server — never shared.",
+    subtitle: "Store your key documents and get warned before they expire.",
+    disclaimer:
+      "Your documents are stored privately in your account, used only to power your checklist and reminders, and never shared with third parties. You can delete them at any time.",
     add: "Add document",
     name: "Document name",
     namePlaceholder: "e.g. Passport",

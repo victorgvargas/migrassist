@@ -8,6 +8,9 @@ const CATEGORIES = ["passport", "ar_card", "nif", "niss", "receipt", "other"];
 
 const initialState: DocumentState = {};
 
+const inputClass =
+  "w-full rounded-xl border border-slate-300 bg-white py-2.5 px-3.5 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent";
+
 export default function DocumentForm() {
   const { dict } = useI18n();
   const [state, formAction, isPending] = useActionState(addDocument, initialState);
@@ -21,13 +24,18 @@ export default function DocumentForm() {
     <form
       ref={formRef}
       action={formAction}
-      className="bg-white border border-gray-200 rounded-xl p-5 space-y-4"
+      className="bg-white border border-slate-200/70 rounded-2xl p-6 space-y-4 shadow-sm"
     >
-      <h2 className="font-semibold text-lg">{dict.documents.add}</h2>
+      <h2 className="font-semibold text-lg tracking-tight">{dict.documents.add}</h2>
+
+      <p className="flex items-start gap-2 text-xs text-slate-500 bg-slate-50 border border-slate-200/70 rounded-xl p-3">
+        <span aria-hidden="true">🔒</span>
+        <span>{dict.documents.disclaimer}</span>
+      </p>
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label htmlFor="doc-name" className="block text-sm font-bold text-gray-700 mb-1">
+          <label htmlFor="doc-name" className="block text-sm font-medium text-slate-700 mb-1.5">
             {dict.documents.name}
           </label>
           <input
@@ -36,19 +44,15 @@ export default function DocumentForm() {
             type="text"
             required
             placeholder={dict.documents.namePlaceholder}
-            className="border rounded w-full py-2 px-3 text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className={inputClass}
           />
         </div>
 
         <div>
-          <label htmlFor="doc-category" className="block text-sm font-bold text-gray-700 mb-1">
+          <label htmlFor="doc-category" className="block text-sm font-medium text-slate-700 mb-1.5">
             {dict.documents.category}
           </label>
-          <select
-            id="doc-category"
-            name="category"
-            className="border rounded w-full py-2 px-3 text-gray-700 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"
-          >
+          <select id="doc-category" name="category" className={inputClass}>
             {CATEGORIES.map((c) => (
               <option key={c} value={c}>
                 {dict.documents.categories[c]}
@@ -58,31 +62,26 @@ export default function DocumentForm() {
         </div>
 
         <div>
-          <label htmlFor="doc-expires" className="block text-sm font-bold text-gray-700 mb-1">
+          <label htmlFor="doc-expires" className="block text-sm font-medium text-slate-700 mb-1.5">
             {dict.documents.expiresAt}{" "}
-            <span className="font-normal text-gray-400">({dict.common.optional})</span>
+            <span className="font-normal text-slate-400">({dict.common.optional})</span>
           </label>
-          <input
-            id="doc-expires"
-            name="expiresAt"
-            type="date"
-            className="border rounded w-full py-2 px-3 text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
-          />
+          <input id="doc-expires" name="expiresAt" type="date" className={inputClass} />
         </div>
 
         <div>
-          <label htmlFor="doc-file" className="block text-sm font-bold text-gray-700 mb-1">
+          <label htmlFor="doc-file" className="block text-sm font-medium text-slate-700 mb-1.5">
             {dict.documents.file}{" "}
-            <span className="font-normal text-gray-400">({dict.common.optional})</span>
+            <span className="font-normal text-slate-400">({dict.common.optional})</span>
           </label>
           <input
             id="doc-file"
             name="file"
             type="file"
             accept="application/pdf,image/*"
-            className="w-full text-sm text-gray-600 file:mr-3 file:py-2 file:px-3 file:rounded file:border-0 file:bg-blue-50 file:text-blue-700"
+            className="w-full text-sm text-slate-600 file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:bg-indigo-50 file:text-indigo-600 file:font-medium"
           />
-          <p className="text-xs text-gray-500 mt-1">{dict.documents.fileHint}</p>
+          <p className="text-xs text-slate-500 mt-1.5">{dict.documents.fileHint}</p>
         </div>
       </div>
 
@@ -95,7 +94,7 @@ export default function DocumentForm() {
       <button
         type="submit"
         disabled={isPending}
-        className="bg-blue-600 hover:bg-blue-700 disabled:opacity-60 text-white font-bold py-2 px-4 rounded-lg"
+        className="bg-indigo-600 hover:bg-indigo-500 disabled:opacity-60 text-white font-semibold py-2.5 px-5 rounded-xl shadow-sm transition-colors"
       >
         {isPending ? dict.documents.uploading : dict.documents.upload}
       </button>

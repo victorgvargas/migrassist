@@ -34,13 +34,16 @@ export default function ResourceExplorer({ items }: { items: ResourceItem[] }) {
       (city === "all" || r.city === city || r.city === "Nacional")
   );
 
+  const selectClass =
+    "rounded-xl border border-slate-300 bg-white py-2 px-3.5 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent";
+
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap gap-3">
         <select
           value={category}
           onChange={(e) => setCategory(e.target.value)}
-          className="border rounded-lg py-2 px-3 text-sm bg-white text-gray-700"
+          className={selectClass}
           aria-label={dict.resources.allCategories}
         >
           <option value="all">{dict.resources.allCategories}</option>
@@ -54,7 +57,7 @@ export default function ResourceExplorer({ items }: { items: ResourceItem[] }) {
         <select
           value={city}
           onChange={(e) => setCity(e.target.value)}
-          className="border rounded-lg py-2 px-3 text-sm bg-white text-gray-700"
+          className={selectClass}
           aria-label={dict.resources.allCities}
         >
           <option value="all">{dict.resources.allCities}</option>
@@ -67,29 +70,31 @@ export default function ResourceExplorer({ items }: { items: ResourceItem[] }) {
       </div>
 
       {filtered.length === 0 ? (
-        <p className="text-gray-500 text-sm">{dict.resources.noResults}</p>
+        <p className="text-slate-500 text-sm">{dict.resources.noResults}</p>
       ) : (
         <ul className="grid gap-4 sm:grid-cols-2">
           {filtered.map((r) => (
             <li
               key={r.id}
-              className="bg-white border border-gray-200 rounded-xl p-5 flex flex-col"
+              className="bg-white border border-slate-200/70 rounded-2xl p-5 flex flex-col shadow-sm hover:shadow-md transition-shadow"
             >
               <div className="flex items-start justify-between gap-2">
-                <h3 className="font-semibold">{r.name}</h3>
+                <h3 className="font-semibold text-slate-900">{r.name}</h3>
                 {r.free && (
-                  <span className="text-xs bg-green-100 text-green-700 px-2 py-1 rounded-full shrink-0">
+                  <span className="text-xs font-medium bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200 px-2.5 py-1 rounded-full shrink-0">
                     {dict.resources.free}
                   </span>
                 )}
               </div>
-              <p className="text-xs text-gray-500 mt-1">
+              <p className="text-xs text-slate-500 mt-1">
                 {dict.resources.categories[r.category] ?? r.category} · {r.city}
               </p>
-              <p className="text-sm text-gray-600 mt-2 flex-1">{r.description}</p>
+              <p className="text-sm text-slate-600 mt-2 flex-1 leading-relaxed">
+                {r.description}
+              </p>
               <div className="mt-3 flex items-center justify-between">
                 {r.languages && (
-                  <span className="text-xs text-gray-400 uppercase">
+                  <span className="text-xs text-slate-400 uppercase tracking-wide">
                     {r.languages.join(" · ")}
                   </span>
                 )}
@@ -98,7 +103,7 @@ export default function ResourceExplorer({ items }: { items: ResourceItem[] }) {
                     href={r.website}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-sm text-blue-700 hover:underline"
+                    className="text-sm font-medium text-indigo-600 hover:text-indigo-500"
                   >
                     {dict.resources.website} ↗
                   </a>

@@ -29,37 +29,41 @@ export default async function Home() {
   ];
 
   return (
-    <div className="py-8">
+    <div className="py-12">
       <section className="text-center max-w-2xl mx-auto">
-        <h1 className="text-4xl font-bold tracking-tight">
-          {dict.landing.heroTitle}
+        <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-balance">
+          <span className="bg-gradient-to-r from-indigo-600 via-violet-600 to-indigo-600 bg-clip-text text-transparent">
+            {dict.landing.heroTitle}
+          </span>
         </h1>
-        <p className="mt-4 text-lg text-gray-600">{dict.landing.heroSubtitle}</p>
-        <div className="mt-8 flex items-center justify-center gap-4">
+        <p className="mt-5 text-lg text-slate-600">{dict.landing.heroSubtitle}</p>
+        <div className="mt-9 flex items-center justify-center gap-5">
           <Link
             href="/auth/signup"
-            className="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-6 py-3 rounded-lg"
+            className="bg-indigo-600 hover:bg-indigo-500 text-white font-semibold px-7 py-3 rounded-full shadow-lg shadow-indigo-600/20 transition-colors"
           >
             {dict.landing.ctaStart}
           </Link>
           <Link
             href="/auth/signin"
-            className="text-blue-700 font-medium hover:underline"
+            className="text-slate-700 font-medium hover:text-indigo-600 transition-colors"
           >
             {dict.landing.ctaSignIn}
           </Link>
         </div>
       </section>
 
-      <section className="mt-16 grid gap-6 sm:grid-cols-3">
+      <section className="mt-20 grid gap-5 sm:grid-cols-3">
         {features.map((f) => (
           <div
             key={f.title}
-            className="bg-white border border-gray-200 rounded-xl p-6"
+            className="bg-white border border-slate-200/70 rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow"
           >
-            <div className="text-3xl">{f.icon}</div>
-            <h2 className="mt-3 font-semibold text-lg">{f.title}</h2>
-            <p className="mt-2 text-sm text-gray-600">{f.text}</p>
+            <div className="w-11 h-11 rounded-xl bg-indigo-50 flex items-center justify-center text-2xl">
+              {f.icon}
+            </div>
+            <h2 className="mt-4 font-semibold text-lg text-slate-900">{f.title}</h2>
+            <p className="mt-2 text-sm text-slate-600 leading-relaxed">{f.text}</p>
           </div>
         ))}
       </section>

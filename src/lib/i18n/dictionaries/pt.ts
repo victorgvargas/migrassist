@@ -105,7 +105,9 @@ const pt: Dictionary = {
   documents: {
     title: "Os meus documentos",
     subtitle:
-      "Guarde os seus documentos importantes e receba avisos antes de expirarem. Os ficheiros ficam neste servidor — nunca são partilhados.",
+      "Guarde os seus documentos importantes e receba avisos antes de expirarem.",
+    disclaimer:
+      "Os seus documentos são guardados de forma privada na sua conta, usados apenas para a sua checklist e lembretes, e nunca partilhados com terceiros. Pode eliminá-los a qualquer momento.",
     add: "Adicionar documento",
     name: "Nome do documento",
     namePlaceholder: "ex.: Passaporte",

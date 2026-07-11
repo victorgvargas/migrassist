@@ -17,8 +17,8 @@ export default async function DocumentsPage() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-3xl font-bold">{dict.documents.title}</h1>
-        <p className="mt-2 text-gray-600">{dict.documents.subtitle}</p>
+        <h1 className="text-3xl font-bold tracking-tight">{dict.documents.title}</h1>
+        <p className="mt-2 text-slate-600">{dict.documents.subtitle}</p>
       </div>
 
       <DocumentForm />

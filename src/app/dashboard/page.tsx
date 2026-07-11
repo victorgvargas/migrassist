@@ -46,36 +46,36 @@ export default async function DashboardPage() {
     <div className="space-y-8">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-gray-500">
+          <p className="text-slate-500">
             {dict.dashboard.greeting}, {user?.username ?? session.email}
           </p>
-          <h1 className="text-3xl font-bold mt-1">{roadmap.journeyName}</h1>
+          <h1 className="text-3xl font-bold mt-1 tracking-tight">{roadmap.journeyName}</h1>
         </div>
         <Link
           href="/onboarding"
-          className="text-sm text-blue-700 hover:underline"
+          className="text-sm font-medium text-indigo-600 hover:text-indigo-500"
         >
           {dict.dashboard.editProfile}
         </Link>
       </div>
 
-      <div className="bg-white border border-gray-200 rounded-xl p-5">
+      <div className="bg-white border border-slate-200/70 rounded-2xl p-5 shadow-sm">
         <div className="flex items-center justify-between text-sm">
           <span className="font-medium">{dict.dashboard.progress}</span>
-          <span className="text-gray-500">
+          <span className="text-slate-500">
             {doneCount}/{roadmap.steps.length} {dict.dashboard.stepsCompleted}
           </span>
         </div>
-        <div className="mt-2 h-3 bg-gray-100 rounded-full overflow-hidden">
+        <div className="mt-2.5 h-2.5 bg-slate-100 rounded-full overflow-hidden">
           <div
-            className="h-full bg-green-500 rounded-full transition-all"
+            className="h-full bg-gradient-to-r from-indigo-500 to-violet-500 rounded-full transition-all"
             style={{ width: `${progressPct}%` }}
           />
         </div>
       </div>
 
       {expiringDocs.length > 0 && (
-        <div className="bg-amber-50 border border-amber-200 rounded-xl p-5">
+        <div className="bg-amber-50 border border-amber-200/80 rounded-2xl p-5">
           <h2 className="font-semibold text-amber-900">
             ⚠️ {dict.dashboard.expiringDocsTitle}
           </h2>

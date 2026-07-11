@@ -11,6 +11,9 @@ type AuthFormProps = {
 
 const initialState: AuthState = {};
 
+const inputClass =
+  "w-full rounded-xl border border-slate-300 bg-white py-2.5 px-3.5 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent";
+
 export default function AuthForm({ type }: AuthFormProps) {
   const { dict } = useI18n();
   const action = type === "login" ? signIn : signUp;
@@ -19,20 +22,20 @@ export default function AuthForm({ type }: AuthFormProps) {
   const title = type === "login" ? dict.auth.signIn : dict.auth.signUp;
 
   return (
-    <div className="flex flex-col items-center justify-center flex-1 p-4">
-      <div className="w-full max-w-sm bg-white border border-gray-200 rounded-xl p-6">
-        <h1 className="text-2xl font-bold mb-6 text-center">{title}</h1>
-        <form action={formAction}>
+    <div className="flex flex-col items-center justify-center flex-1 p-4 py-12">
+      <div className="w-full max-w-sm bg-white border border-slate-200/70 rounded-2xl p-7 shadow-sm">
+        <h1 className="text-2xl font-bold mb-6 text-center tracking-tight">{title}</h1>
+        <form action={formAction} className="space-y-4">
           {type === "register" && (
-            <div className="mb-4">
+            <div>
               <label
-                className="block text-gray-700 text-sm font-bold mb-2"
+                className="block text-sm font-medium text-slate-700 mb-1.5"
                 htmlFor="username"
               >
                 {dict.auth.username}
               </label>
               <input
-                className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+                className={inputClass}
                 id="username"
                 name="username"
                 type="text"
@@ -41,15 +44,15 @@ export default function AuthForm({ type }: AuthFormProps) {
               />
             </div>
           )}
-          <div className="mb-4">
+          <div>
             <label
-              className="block text-gray-700 text-sm font-bold mb-2"
+              className="block text-sm font-medium text-slate-700 mb-1.5"
               htmlFor="email"
             >
               {dict.auth.email}
             </label>
             <input
-              className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+              className={inputClass}
               id="email"
               name="email"
               type="email"
@@ -57,15 +60,15 @@ export default function AuthForm({ type }: AuthFormProps) {
               placeholder={dict.auth.email}
             />
           </div>
-          <div className="mb-2">
+          <div>
             <label
-              className="block text-gray-700 text-sm font-bold mb-2"
+              className="block text-sm font-medium text-slate-700 mb-1.5"
               htmlFor="password"
             >
               {dict.auth.password}
             </label>
             <input
-              className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+              className={inputClass}
               id="password"
               name="password"
               type="password"
@@ -74,18 +77,18 @@ export default function AuthForm({ type }: AuthFormProps) {
               placeholder="••••••••"
             />
             {type === "register" && (
-              <p className="text-xs text-gray-500 mt-1">{dict.auth.passwordHint}</p>
+              <p className="text-xs text-slate-500 mt-1.5">{dict.auth.passwordHint}</p>
             )}
           </div>
 
           {state.error && (
-            <p className="text-sm text-red-600 mt-2" role="alert">
+            <p className="text-sm text-red-600" role="alert">
               {dict.auth.errors[state.error] ?? state.error}
             </p>
           )}
 
           <button
-            className="mt-4 w-full bg-blue-600 hover:bg-blue-700 disabled:opacity-60 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
+            className="w-full bg-indigo-600 hover:bg-indigo-500 disabled:opacity-60 text-white font-semibold py-2.5 px-4 rounded-xl shadow-sm transition-colors"
             type="submit"
             disabled={isPending}
           >
@@ -93,18 +96,18 @@ export default function AuthForm({ type }: AuthFormProps) {
           </button>
         </form>
 
-        <p className="mt-4 text-sm text-center text-gray-600">
+        <p className="mt-5 text-sm text-center text-slate-600">
           {type === "login" ? (
             <>
               {dict.auth.noAccount}{" "}
-              <Link href="/auth/signup" className="text-blue-700 hover:underline">
+              <Link href="/auth/signup" className="font-semibold text-indigo-600 hover:text-indigo-500">
                 {dict.auth.signUp}
               </Link>
             </>
           ) : (
             <>
               {dict.auth.haveAccount}{" "}
-              <Link href="/auth/signin" className="text-blue-700 hover:underline">
+              <Link href="/auth/signin" className="font-semibold text-indigo-600 hover:text-indigo-500">
                 {dict.auth.signIn}
               </Link>
             </>
